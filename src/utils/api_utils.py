@@ -46,6 +46,12 @@ async def get_latest_price(
         app_id: Optional[int] = None
 ) -> Union[Decimal, None]:
     data = await get_api_response(asset_type, asset_name, app_id)
+    if asset_type == AssetType.CRYPTO:
+        coins = data.get("coins")
+        if coins is None:
+            return None
+        data = coins[0]
+
     if data is None:
         return None
     return Decimal(str(data.get("price", 0.0)))
